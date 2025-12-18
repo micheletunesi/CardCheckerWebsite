@@ -445,36 +445,28 @@ document.addEventListener('DOMContentLoaded', function () {
         const parsedA = parseSections(textA);
         const parsedB = parseSections(textB);
 
+        const missingsA = parsedA.missing;
+        const missingsB = parsedB.missing;
         const doublesA = parsedA.doubles;
         const doublesB = parsedB.doubles;
 
-        // Use Sets to find unique cards, then check presence
-        const uniqueCardsA = new Set(doublesA);
-        const uniqueCardsB = new Set(doublesB);
+        // Use Sets for efficient lookup
+        const setDoublesA = new Set(doublesA);
+        const setDoublesB = new Set(doublesB);
 
-        // Find unique cards from A that are NOT in B
-        const inAnotB = [];
-        uniqueCardsA.forEach(card => {
-            if (!uniqueCardsB.has(card)) {
-                inAnotB.push(card);
-            }
-        });
-        inAnotB.sort((a, b) => a - b); // sort for consistent output
+        // Cards A is missing that B has as doubles
+        const missingA_doublesB = missingsA.filter(card => setDoublesB.has(card));
+        missingA_doublesB.sort((a, b) => a - b);
 
-        // Find unique cards from B that are NOT in A
-        const inBnotA = [];
-        uniqueCardsB.forEach(card => {
-            if (!uniqueCardsA.has(card)) {
-                inBnotA.push(card);
-            }
-        });
-        inBnotA.sort((a, b) => a - b); // sort for consistent output
+        // Cards B is missing that A has as doubles
+        const missingB_doublesA = missingsB.filter(card => setDoublesA.has(card));
+        missingB_doublesA.sort((a, b) => a - b);
 
         // Format output
-        const inAnotBStr = inAnotB.length ? inAnotB.join(' -- ') : '(nessuna)';
-        const inBnotAStr = inBnotA.length ? inBnotA.join(' -- ') : '(nessuna)';
+        const missingA_doublesB_Str = missingA_doublesB.length ? missingA_doublesB.join(' -- ') : '(nessuna)';
+        const missingB_doublesA_Str = missingB_doublesA.length ? missingB_doublesA.join(' -- ') : '(nessuna)';
 
-        const output = `Doppie in A ma non in B:\n${inAnotBStr}\n\nDoppie in B ma non in A:\n${inBnotAStr}`;
+        const output = `Carte che A cerca e B ha come doppie:\n${missingA_doublesB_Str}\n\nCarte che B cerca e A ha come doppie:\n${missingB_doublesA_Str}`;
 
         const outEl = document.getElementById('comparisonOutput');
         if (outEl) {
