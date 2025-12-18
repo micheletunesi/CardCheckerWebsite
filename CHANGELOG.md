@@ -2,6 +2,12 @@
 
 All notable changes to CardCheckerWebsite are documented here.
 
+## [0.2.1] - 2025-12-18
+
+### Bug fix
+- The Compara Liste function did not work properly. This was fixed.
+
+
 ## [0.2] - 2025-11-30
 
 ### Added

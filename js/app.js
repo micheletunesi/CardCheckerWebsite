@@ -446,35 +446,27 @@ document.addEventListener('DOMContentLoaded', function () {
         const parsedB = parseSections(textB);
 
         const doublesA = parsedA.doubles;
+        const missingA = parsedA.missing;
         const doublesB = parsedB.doubles;
+        const missingB = parsedB.missing;
 
-        // Use Sets to find unique cards, then check presence
-        const uniqueCardsA = new Set(doublesA);
-        const uniqueCardsB = new Set(doublesB);
+        // Cards B can give to A: doubles of B that are in missing of A
+        const canGiveToA = doublesB.filter(card => missingA.includes(card));
+        // Cards A can give to B: doubles of A that are in missing of B
+        const canGiveToB = doublesA.filter(card => missingB.includes(card));
 
-        // Find unique cards from A that are NOT in B
-        const inAnotB = [];
-        uniqueCardsA.forEach(card => {
-            if (!uniqueCardsB.has(card)) {
-                inAnotB.push(card);
-            }
-        });
-        inAnotB.sort((a, b) => a - b); // sort for consistent output
+        // Remove duplicates and sort
+        const uniqueCanGiveToA = Array.from(new Set(canGiveToA)).sort((a, b) => a - b);
+        const uniqueCanGiveToB = Array.from(new Set(canGiveToB)).sort((a, b) => a - b);
 
-        // Find unique cards from B that are NOT in A
-        const inBnotA = [];
-        uniqueCardsB.forEach(card => {
-            if (!uniqueCardsA.has(card)) {
-                inBnotA.push(card);
-            }
-        });
-        inBnotA.sort((a, b) => a - b); // sort for consistent output
+        const canGiveToAStr = uniqueCanGiveToA.length ? uniqueCanGiveToA.join(' -- ') : '(nessuna)';
+        const canGiveToBStr = uniqueCanGiveToB.length ? uniqueCanGiveToB.join(' -- ') : '(nessuna)';
 
-        // Format output
-        const inAnotBStr = inAnotB.length ? inAnotB.join(' -- ') : '(nessuna)';
-        const inBnotAStr = inBnotA.length ? inBnotA.join(' -- ') : '(nessuna)';
+        // Add last updated date
+        const now = new Date();
+        const dateTimeString = now.toLocaleString('it-IT');
 
-        const output = `Doppie in A ma non in B:\n${inAnotBStr}\n\nDoppie in B ma non in A:\n${inBnotAStr}`;
+        const output = `Carte che B può dare ad A (doppie di B che mancano ad A):\n${canGiveToAStr}\n\nCarte che A può dare a B (doppie di A che mancano a B):\n${canGiveToBStr}\n\nUltima modifica: ${dateTimeString}`;
 
         const outEl = document.getElementById('comparisonOutput');
         if (outEl) {

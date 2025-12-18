@@ -1,5 +1,5 @@
 # CardCheckerWebsite
-Version 0.2
+Version 0.2.1 (last updated: 2025-12-18)
 
 **Project Overview:**
 - **Purpose:** CardCheckerWebsite is a small static client-side tool to help collectors manage game card lists. It provides utilities to generate a new list, update an existing list after finding cards, compare lists for differences, and host editable FAQ and credits data via JSON files.
