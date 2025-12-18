@@ -2,12 +2,6 @@
 
 All notable changes to CardCheckerWebsite are documented here.
 
-
-## [0.2.1] - 2025-12-18
-
-### Changed
-- **Compara Lista:** Now compares "Carte mancanti" of A with "Carte doppie" of B and vice versa, making the comparison more useful for trading.
-
 ## [0.2] - 2025-11-30
 
 ### Added
